@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Senha</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            /* Imagem de fundo ajustada e centralizada */
+            background-image: url('./Gemini_Generated_Image_3obdpe3obdpe3obd.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95); /* Leve transparência para destacar no fundo */
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            backdrop-filter: blur(5px); /* Efeito de desfoque sutil atrás do card */
+        }
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 40px 12px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .input-group input:focus {
+            border-color: #667eea;
+        }
+        .toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: #666;
+        }
+        .strength-meter {
+            height: 6px;
+            background-color: #e0e0e0;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+        .requirements {
+            list-style: none;
+        }
+        .requirements li {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+        .requirements li::before {
+            content: "✕";
+            margin-right: 10px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .requirements li.valid {
+            color: #2ecc71;
+        }
+        .requirements li.valid::before {
+            content: "✓";
+            color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Validador de Senha</h2>
+        <div class="input-group">
+            <input type="password" id="password" placeholder="Digite sua senha..." oninput="validatePassword()">
+            <button class="toggle-btn" id="toggleBtn" onclick="toggleVisibility()">👁️</button>
+        </div>
+
+        <div class="strength-meter">
+            <div class="strength-bar" id="strengthBar"></div>
+        </div>
+
+        <ul class="requirements">
+            <li id="length">Pelo menos 8 caracteres</li>
+            <li id="uppercase">Pelo menos uma letra maiúscula</li>
+            <li id="lowercase">Pelo menos uma letra minúscula</li>
+            <li id="number">Pelo menos um número</li>
+            <li id="special">Pelo menos um caractere especial (@$!%*?&)</li>
+        </ul>
+    </div>
+
+    <script>
+        function toggleVisibility() {
+            const pwdInput = document.getElementById('password');
+            const toggleBtn = document.getElementById('toggleBtn');
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                pwdInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+
+        function validatePassword() {
+            const pwd = document.getElementById('password').value;
+            const lengthRule = pwd.length >= 8;
+            const uppercaseRule = /[A-Z]/.test(pwd);
+            const lowercaseRule = /[a-z]/.test(pwd);
+            const numberRule = /[0-9]/.test(pwd);
+            const specialRule = /[@$!%*?&]/.test(pwd);
+
+            updateRule('length', lengthRule);
+            updateRule('uppercase', uppercaseRule);
+            updateRule('lowercase', lowercaseRule);
+            updateRule('number', numberRule);
+            updateRule('special', specialRule);
+
+            const score = [lengthRule, uppercaseRule, lowercaseRule, numberRule, specialRule].filter(Boolean).length;
+            const strengthBar = document.getElementById('strengthBar');
+
+            const colors = ['#e74c3c', '#e67e22', '#f1c40f', '#3498db', '#2ecc71'];
+            const widths = ['20%', '40%', '60%', '80%', '100%'];
+
+            if (pwd.length === 0) {
+                strengthBar.style.width = '0%';
+            } else {
+                strengthBar.style.width = widths[score - 1] || '10%';
+                strengthBar.style.backgroundColor = colors[score - 1] || '#e74c3c';
+            }
+        }
+
+        function updateRule(id, isValid) {
+            const element = document.getElementById(id);
+            if (isValid) {
+                element.classList.add('valid');
+            } else {
+                element.classList.remove('valid');
+            }
+        }
+    </script>
+</body>
+</html>
+"""
+
