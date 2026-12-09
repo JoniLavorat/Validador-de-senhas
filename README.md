@@ -1,54 +1,71 @@
-# 🔐 Validador de Senha Interativo
+# Validador de Senhas
 
-Uma interface web leve, moderna e interativa desenvolvida com HTML, CSS e JavaScript puro para validação de segurança e força de senhas em tempo real.
+Projeto didático com duas versões de um avaliador de força de senha: uma interface web em HTML/CSS/JavaScript e um exercício de linha de comando em Python.
 
+## Funcionalidades
 
+- avaliação dos critérios enquanto a senha é digitada na interface web;
+- barra visual de pontuação;
+- indicação de quais critérios foram atendidos;
+- botão para mostrar ou ocultar a senha;
+- versão de terminal em Python com a mesma regra de pontuação.
 
----
+## Critérios avaliados
 
-## 📌 Sobre o Projeto
+1. Pelo menos 8 caracteres;
+2. Pelo menos uma letra maiúscula (`A-Z`);
+3. Pelo menos uma letra minúscula (`a-z`);
+4. Pelo menos um número (`0-9`);
+5. Pelo menos um caractere especial entre `@$!%*?&`.
 
-Este projeto consiste em um card de interface do usuário (*UI Card*) focado em segurança da informação e experiência do usuário (*UX*). Ele avalia dinamicamente os critérios de complexidade de uma senha conforme o usuário digita, fornecendo feedback visual imediato através de uma barra de força colorida e uma lista de verificação com ícones dinâmicos.
+A pontuação vai de 0 a 5. O resultado é uma indicação didática de complexidade, não uma auditoria de segurança nem garantia de que uma senha seja segura contra ataques.
 
----
+## Tecnologias
 
-## ✨ Funcionalidades
+- **HTML5:** estrutura da interface;
+- **CSS3:** apresentação, responsividade e estados visuais;
+- **JavaScript:** validação em tempo real e atualização da interface;
+- **Python 3:** versão de terminal e lógica reutilizável;
+- **unittest:** testes automatizados da versão Python.
 
-- **Validação em Tempo Real:** Verificação instantânea de requisitos à medida que os caracteres são inseridos.
-- **Indicador de Força Dinâmico:** Barra de progresso com gradiente de cores conforme a pontuação da senha:
-  - 🟥 **Muito Fraca / Fraca** (1 a 2 critérios atendidos)
-  - 🟨 **Média** (3 critérios)
-  - 🟦 **Forte** (4 critérios)
-  - 🟩 **Muito Forte** (5 critérios)
-- **Alternância de Visibilidade:** Botão interativo para ocultar ou exibir a senha (ícones de olho/olho fechado).
-- **Design Moderno:** Interface com efeito *Glassmorphism* (desfoque no fundo), cantos arredondados, responsividade e imagem de fundo customizada.
-
----
-
-## 📋 Critérios de Validação
-
-A senha é considerada segura quando atende a todos os seguintes requisitos:
-
-1. 📏 **Mínimo de 8 caracteres**
-2. 🔠 **Pelo menos uma letra maiúscula** (`A-Z`)
-3. 🔡 **Pelo menos uma letra minúscula** (`a-z`)
-4. 🔢 **Pelo menos um número** (`0-9`)
-5. 🔣 **Pelo menos um caractere especial** (`@$!%*?&`)
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-- **HTML5:** Estruturação semântica dos elementos do card e lista de requisitos.
-- **CSS3:** Estilização moderna utilizando Flexbox, variáveis de cor, transições suave e efeitos avançados de *backdrop-filter*.
-- **JavaScript (Vanilla):** Lógica para manipulação da DOM, expressões regulares (RegEx) para validação dos padrões e controle da barra de força.
-
----
-
-## 📂 Estrutura do Projeto
+## Arquivos
 
 ```text
 .
-├── index.html                                 # Código da aplicação (HTML + CSS + JS)
-├── Gemini_Generated_Image_3obdpe3obdpe3obd.png # Imagem de plano de fundo do cofre
-└── README.md                                  # Documentação do projeto
+├── senha.html
+├── aula14.py
+├── test_password_validator.py
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── Gemini_Generated_Image_3obdpe3obdpe3obd.png
+└── README.md
+```
+
+## Executar a versão web
+
+Abra `senha.html` no navegador. A imagem de fundo é carregada a partir do arquivo PNG localizado na raiz do repositório.
+
+## Executar a versão Python
+
+Requer Python 3.10 ou superior e não utiliza dependências externas.
+
+```bash
+python3 aula14.py
+```
+
+## Executar os testes
+
+```bash
+python3 -m unittest discover -v
+```
+
+O GitHub Actions também executa os testes automaticamente em pushes e pull requests direcionados à branch `main`.
+
+## Observação
+
+Este projeto é um exercício de programação. Não armazene senhas reais nele e não reutilize a lógica como único mecanismo de segurança de uma aplicação de produção.
+
+## Autor
+
+**Walter Lavorat** — [@JoniLavorat](https://github.com/JoniLavorat)
