@@ -5,75 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Validador didático de força de senha em tempo real.">
     <title>Validador de Senha</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            padding: 24px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0d1117, #163b34, #17324d);
-        }
-        .card {
-            width: 100%;
-            max-width: 400px;
-            padding: 30px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, .96);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, .4);
-        }
-        h2 { color: #172033; margin: 0 0 20px; text-align: center; }
-        .input-group { position: relative; margin-bottom: 15px; }
-        .input-group input {
-            width: 100%;
-            padding: 12px 44px 12px 14px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 1rem;
-        }
-        .input-group input:focus { outline: 2px solid #287f68; }
-        .toggle-btn {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            border: 0;
-            background: none;
-            cursor: pointer;
-            font-size: 1.1rem;
-        }
-        .strength-meter {
-            height: 6px;
-            margin-bottom: 20px;
-            overflow: hidden;
-            border-radius: 3px;
-            background: #e0e0e0;
-        }
-        .strength-bar {
-            width: 0;
-            height: 100%;
-            transition: width .3s, background-color .3s;
-        }
-        .requirements { list-style: none; padding: 0; margin: 0; }
-        .requirements li {
-            display: flex;
-            align-items: center;
-            margin-bottom: 8px;
-            color: #777;
-            font-size: .9rem;
-        }
-        .requirements li::before {
-            content: "✕";
-            margin-right: 10px;
-            color: #e74c3c;
-            font-weight: bold;
-        }
-        .requirements li.valid { color: #238b57; }
-        .requirements li.valid::before { content: "✓"; color: #238b57; }
-    </style>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
     <main class="card">
@@ -104,40 +36,6 @@
         </ul>
     </main>
 
-    <script>
-        function toggleVisibility() {
-            const pwdInput = document.getElementById("password");
-            const toggleBtn = document.getElementById("toggleBtn");
-            const mostrar = pwdInput.type === "password";
-
-            pwdInput.type = mostrar ? "text" : "password";
-            toggleBtn.textContent = mostrar ? "🙈" : "👁️";
-            toggleBtn.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha");
-        }
-
-        function validatePassword() {
-            const pwd = document.getElementById("password").value;
-            const rules = {
-                length: pwd.length >= 8,
-                uppercase: /[A-Z]/.test(pwd),
-                lowercase: /[a-z]/.test(pwd),
-                number: /[0-9]/.test(pwd),
-                special: /[@$!%*?&]/.test(pwd)
-            };
-
-            Object.entries(rules).forEach(([id, valid]) => {
-                document.getElementById(id).classList.toggle("valid", valid);
-            });
-
-            const score = Object.values(rules).filter(Boolean).length;
-            const strengthBar = document.getElementById("strengthBar");
-            const colors = ["#e74c3c", "#e67e22", "#f1c40f", "#3498db", "#2ecc71"];
-
-            strengthBar.style.width = pwd.length === 0 ? "0%" : String(score * 20) + "%";
-            if (pwd.length > 0) {
-                strengthBar.style.backgroundColor = colors[Math.max(score - 1, 0)];
-            }
-        }
-    </script>
+    <script src="../javascript/validator.js" defer></script>
 </body>
 </html>
