@@ -11,6 +11,10 @@ Projeto didático com duas versões de um avaliador de força de senha: uma inte
 │   └── test_password_validator.py
 ├── html/
 │   └── senha.html
+├── css/
+│   └── style.css
+├── javascript/
+│   └── validator.js
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
@@ -40,12 +44,12 @@ A pontuação vai de 0 a 5. O resultado é uma indicação didática de complexi
 - **Python 3:** versão de terminal e lógica de avaliação;
 - **unittest:** testes automatizados;
 - **HTML5:** estrutura da interface;
-- **CSS3:** apresentação e estados visuais incorporados ao HTML;
+- **CSS3:** apresentação e estados visuais;
 - **JavaScript:** validação em tempo real e atualização da interface.
 
 ## Executar a versão web
 
-Abra `html/senha.html` no navegador. Os estilos CSS e os comportamentos JavaScript estão incorporados no próprio HTML; a página não depende de imagens externas.
+Abra `html/senha.html` no navegador. O HTML importa `css/style.css` e `javascript/validator.js`.
 
 ## Executar a versão Python
 
