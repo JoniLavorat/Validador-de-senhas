@@ -38,13 +38,12 @@ A pontuação vai de 0 a 5. O resultado é uma indicação didática de complexi
 ├── .github/
 │   └── workflows/
 │       └── tests.yml
-├── Gemini_Generated_Image_3obdpe3obdpe3obd.png
 └── README.md
 ```
 
 ## Executar a versão web
 
-Abra `senha.html` no navegador. A imagem de fundo é carregada a partir do arquivo PNG localizado na raiz do repositório.
+Abra `senha.html` no navegador. A interface usa um fundo em gradiente CSS e não depende de imagens ou bibliotecas externas.
 
 ## Executar a versão Python
 
