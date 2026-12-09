@@ -5,15 +5,15 @@ from aula14 import avaliar_criterios, calcular_pontuacao, classificar_senha
 
 class TestPasswordValidator(unittest.TestCase):
     def test_senha_que_atende_todos_os_criterios(self):
-        senha = "Senha#123"
+        senha = "Senha@123"
         self.assertEqual(calcular_pontuacao(senha), 5)
         self.assertEqual(classificar_senha(5), "Muito forte")
 
     def test_detecta_todos_os_criterios_individualmente(self):
-        criterios = avaliar_criterios("Senha#123")
+        criterios = avaliar_criterios("Senha@123")
         self.assertTrue(all(criterios.values()))
 
-    def test_senha_sem_criterios(self):
+    def test_senha_com_apenas_letras_minusculas(self):
         self.assertEqual(calcular_pontuacao("abc"), 1)
         self.assertEqual(classificar_senha(1), "Muito fraca")
 
